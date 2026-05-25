@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Blue Horizon Education is a community-rooted education company operating and supporting affiliated tutoring schools." />
+  <title>Blue Horizon Education | Corporate Website</title>
+  <style>
+    :root {
+      --green: #2563eb;
+      --green-dark: #1d4ed8;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: rgba(148, 163, 184, 0.32);
+      --card: rgba(255, 255, 255, 0.9);
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, Arial, sans-serif;
+      color: var(--ink);
+      background: #fff;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.93);
+      backdrop-filter: blur(14px);
+    }
+    .nav-wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--green);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 2px;
+      background:
+        linear-gradient(135deg, #f5d400 0 48%, transparent 49%),
+        linear-gradient(45deg, #2563eb 0 50%, #60a5fa 51%);
+      box-shadow: 0 8px 24px rgba(37,99,235,0.12);
+      flex: 0 0 auto;
+    }
+    .brand-main { line-height: 1.05; font-size: 20px; }
+    .brand-main span { display:block; font-size: 12px; letter-spacing: .12em; margin-top: 2px; }
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      color: #475569;
+      font-size: 14px;
+    }
+    .desktop-nav a {
+      padding: 4px 22px;
+      border-left: 1px solid #334155;
+    }
+    .desktop-nav a:last-child { border-right: 1px solid #334155; }
+    .desktop-nav a:hover { color: var(--green); }
+    .lang {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .lang button {
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      color: #94a3b8;
+      padding: 2px 4px;
+    }
+    .lang button.active { color: var(--ink); font-weight: 700; }
+    .menu-btn {
+      display: none;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      color: var(--ink);
+      font-size: 22px;
+    }
+    .mobile-nav {
+      display: none;
+      border-top: 1px solid #e2e8f0;
+      padding: 30px 20px 40px;
+      background: rgba(255,255,255,0.97);
+    }
+    .mobile-nav.open { display: block; }
+    .mobile-nav-inner {
+      max-width: 360px;
+      margin: 0 auto;
+      display: grid;
+      gap: 26px;
+      text-align: center;
+      font-size: 26px;
+      font-weight: 300;
+      color: #475569;
+    }
+
+    .soft-section {
+      position: relative;
+      overflow: hidden;
+    }
+    .soft-section > .inner {
+      position: relative;
+      z-index: 2;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 88px 20px;
+    }
+    .green { background: linear-gradient(135deg, #eff6ff, #fff 46%, #eef2ff); }
+    .cyan { background: linear-gradient(135deg, #ecfeff, #fff 48%, #f0f9ff); }
+    .blue { background: linear-gradient(135deg, #eff6ff, #fff 48%, #eef2ff); }
+    .violet { background: linear-gradient(135deg, #f5f3ff, #fff 48%, #fdf2f8); }
+    .blob {
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      border-radius: 999px;
+      filter: blur(56px);
+      opacity: .55;
+      pointer-events: none;
+    }
+    .blob.a { left: -110px; top: -120px; background: #bfdbfe; }
+    .blob.b { right: -120px; bottom: -150px; background: #bae6fd; }
+    .blue .blob.a { background: #bfdbfe; }
+    .blue .blob.b { background: #c7d2fe; }
+    .violet .blob.a { background: #ddd6fe; }
+    .violet .blob.b { background: #fbcfe8; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0,1.2fr) minmax(280px,.8fr);
+      gap: 48px;
+      align-items: center;
+    }
+    .eyebrow {
+      margin: 0;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    h1 {
+      margin: 18px 0 0;
+      font-size: clamp(40px, 6vw, 68px);
+      line-height: 1.12;
+      letter-spacing: -.04em;
+      font-weight: 700;
+    }
+    .lead {
+      max-width: 700px;
+      margin: 24px 0 0;
+      color: #475569;
+      font-size: 16px;
+      line-height: 1.95;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      border-radius: 999px;
+      padding: 0 22px;
+      font-size: 14px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+    .btn.primary { background: var(--green); color: white; }
+    .btn.primary:hover { background: var(--green-dark); }
+    .btn.secondary { background: rgba(255,255,255,.88); color: var(--ink); border-color: #cbd5e1; }
+    .btn.secondary:hover { border-color: var(--green); color: var(--green); }
+
+    .hero-card {
+      border: 1px solid rgba(203,213,225,.75);
+      border-radius: 32px;
+      background: rgba(255,255,255,.78);
+      backdrop-filter: blur(10px);
+      padding: 28px;
+    }
+    .mini-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 22px;
+      background: rgba(255,255,255,.92);
+      padding: 22px;
+      margin-top: 16px;
+      box-shadow: 0 8px 24px rgba(15,23,42,.04);
+    }
+    .mini-card:first-child { margin-top: 0; }
+    .icon {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: #dbeafe;
+      color: var(--green);
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+    .mini-card h3 { margin: 0; font-size: 15px; }
+    .mini-card p { margin: 8px 0 0; color: #64748b; font-size: 14px; line-height: 1.75; }
+
+    .section-title { max-width: 760px; margin: 0 auto; text-align: center; }
+    .section-title h2 {
+      margin: 0;
+      font-size: clamp(30px, 4vw, 44px);
+      line-height: 1.22;
+      letter-spacing: -.03em;
+    }
+    .section-title p { margin: 14px 0 0; color: #64748b; font-size: 15px; line-height: 1.9; }
+
+    .cards-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 48px; }
+    .card {
+      border: 1px solid rgba(203,213,225,.8);
+      border-radius: 26px;
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      padding: 26px;
+      box-shadow: 0 14px 36px rgba(15,23,42,.035);
+    }
+    .card h3 { margin: 10px 0 0; font-size: 20px; line-height: 1.35; font-weight: 600; }
+    .card p { margin: 14px 0 0; color: #64748b; font-size: 14px; line-height: 1.85; }
+
+    .school-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+      margin-top: 48px;
+    }
+    .school-card {
+      overflow: hidden;
+      padding: 0;
+      border: 1px solid rgba(203,213,225,.85);
+      border-radius: 24px;
+      background: rgba(255,255,255,.94);
+      box-shadow: 0 14px 36px rgba(15,23,42,.05);
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+    .school-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 48px rgba(15,23,42,.08);
+    }
+    .school-photo {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      background: #e2e8f0;
+    }
+    .school-body { padding: 22px; }
+    .school-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .school-name {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.4;
+      font-weight: 700;
+      color: #334155;
+    }
+    .school-info {
+      margin-top: 14px;
+      display: grid;
+      gap: 8px;
+      color: #64748b;
+      font-size: 14px;
+    }
+    .school-info-row {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 8px;
+      align-items: start;
+    }
+    .school-actions { margin-top: 18px; }
+    .school-actions .btn {
+      width: 100%;
+      border-color: #cbd5e1;
+      background: #fff;
+    }
+
+    .company-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 30px; margin-top: 48px; }
+    .overview-row {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 18px;
+      padding: 16px 0;
+      border-top: 1px solid #e2e8f0;
+      font-size: 14px;
+    }
+    .overview-row:first-child { border-top: 0; }
+    .overview-row strong { color: var(--ink); }
+    .overview-row span { color: #64748b; }
+    .stack { display: grid; gap: 30px; }
+    .value-list { display: grid; gap: 14px; margin-top: 18px; }
+    .value-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(248,250,252,.92);
+      color: #475569;
+      font-size: 14px;
+    }
+    .chev { color: var(--green); font-weight: 700; }
+
+    .contact-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 48px; }
+    footer { border-top: 1px solid var(--line); background: #fff; }
+    .footer-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 28px 20px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      color: #64748b;
+      font-size: 14px;
+    }
+    @media (max-width: 980px) {
+      .desktop-nav { display: none; }
+      .menu-btn { display: inline-grid; place-items: center; }
+      .hero-grid, .company-grid { grid-template-columns: 1fr; }
+      .cards-3, .contact-grid, .school-grid { grid-template-columns: 1fr; }
+      .soft-section > .inner { padding: 70px 20px; }
+      .hero-card { padding: 20px; }
+      .overview-row { grid-template-columns: 1fr; gap: 4px; }
+      .footer-inner { flex-direction: column; }
+      .brand-main { font-size: 16px; }
+      .brand-mark { width: 36px; height: 36px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a href="#top" class="brand" aria-label="Blue Horizon Education home">
+        <span class="brand-mark"></span>
+        <span class="brand-main">BLUE HORIZON <span>EDUCATION</span></span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#business" data-i18n="nav.business">教育事業</a>
+        <a href="#schools" data-i18n="nav.schools">教室紹介</a>
+        <a href="#company" data-i18n="nav.company">企業情報</a>
+        <a href="#careers" data-i18n="nav.careers">採用情報</a>
+        <a href="#contact" data-i18n="nav.contact">お問い合わせ</a>
+      </nav>
+
+      <div class="lang" aria-label="Language switcher">
+        <button type="button" id="lang-en">EN</button>
+        <button type="button" id="lang-ja" class="active">JP</button>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <div class="mobile-nav-inner">
+        <a href="#business" data-i18n="nav.business">教育事業</a>
+        <a href="#schools" data-i18n="nav.schools">教室紹介</a>
+        <a href="#company" data-i18n="nav.company">企業情報</a>
+        <a href="#careers" data-i18n="nav.careers">採用情報</a>
+        <a href="#contact" data-i18n="nav.contact">お問い合わせ</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="soft-section hero green">
+      <span class="blob a"></span><span class="blob b"></span>
+      <div class="inner hero-grid">
+        <div>
+          <p class="eyebrow" data-i18n="hero.eyebrow">Corporate Website</p>
+          <h1 data-i18n="hero.title">地域に根ざした教育事業を、誠実に育てる。</h1>
+          <p class="lead" data-i18n="hero.subtitle">Blue Horizon Education は、個別指導塾の運営支援と加盟校ネットワークを通じて、地域ごとに信頼される学習環境づくりを目指す教育企業です。</p>
+          <div class="cta-row">
+            <a class="btn primary" href="#company" data-i18n="hero.ctaPrimary">企業情報を見る</a>
+            <a class="btn secondary" href="#schools" data-i18n="hero.ctaSchools">教室を見る</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="mini-card">
+            <span class="icon">🏢</span>
+            <h3 data-i18n="heroCard.companyTitle">企業紹介を中心とした公式サイト</h3>
+            <p data-i18n="heroCard.companyText">募集や各教室の詳細情報は加盟校サイトへ。本サイトでは会社全体の情報を簡潔にご案内します。</p>
+          </div>
+          <div class="mini-card">
+            <span class="icon">🏫</span>
+            <h3 data-i18n="heroCard.schoolTitle">運営教室を一覧で紹介</h3>
+            <p data-i18n="heroCard.schoolText">各教室の写真・電話番号・住所・公式詳細ページへのリンクを掲載しています。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="business" class="soft-section cyan">
+      <span class="blob a"></span><span class="blob b"></span>
+      <div class="inner">
+        <div class="section-title">
+          <h2 data-i18n="business.title">教育事業</h2>
+          <p data-i18n="business.subtitle">地域に必要とされる教育サービスを、持続的に提供することを目指しています。</p>
+        </div>
+        <div class="cards-3" id="businessCards"></div>
+      </div>
+    </section>
+
+    <section id="schools" class="soft-section green">
+      <span class="blob a"></span><span class="blob b"></span>
+      <div class="inner">
+        <div class="section-title">
+          <h2 data-i18n="schools.title">教室紹介</h2>
+          <p data-i18n="schools.subtitle">運営・加盟教室の情報を一覧でご覧いただけます。詳細情報は各教室の公式ページへ遷移します。</p>
+        </div>
+        <div class="school-grid" id="schoolCards"></div>
+      </div>
+    </section>
+
+    <section id="company" class="soft-section blue">
+      <span class="blob a"></span><span class="blob b"></span>
+      <div class="inner">
+        <div class="section-title">
+          <h2 data-i18n="company.title">企業情報</h2>
+          <p data-i18n="company.subtitle">会社概要と、私たちが大切にしている考え方をご紹介します。</p>
+        </div>
+        <div class="company-grid">
+          <div class="card">
+            <h3 data-i18n="company.overviewTitle">会社概要</h3>
+            <div id="companyOverview"></div>
+          </div>
+          <div class="stack">
+            <div class="card">
+              <h3 data-i18n="company.messageTitle">企業メッセージ</h3>
+              <p data-i18n="company.message">私たちは、教育を単なるサービスではなく、地域社会の未来を支える基盤のひとつだと考えています。</p>
+            </div>
+            <div class="card">
+              <h3 data-i18n="company.valuesTitle">私たちが大切にすること</h3>
+              <div class="value-list" id="valueList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="careers" class="soft-section violet">
+      <span class="blob a"></span><span class="blob b"></span>
+      <div class="inner">
+        <div class="section-title">
+          <h2 data-i18n="careers.title">採用情報</h2>
+          <p data-i18n="careers.subtitle">教育に関わる仕事に興味のある方へ。現在、教室運営や講師職を中心に採用を行っています。</p>
+        </div>
+        <div class="cards-3" id="careerCards"></div>
+        <p style="margin-top:32px;text-align:center;color:#64748b;font-size:14px;" data-i18n="careers.note">詳細な募集要項については、お問い合わせください。</p>
+      </div>
+    </section>
+
+    <section id="contact" class="soft-section cyan">
+      <span class="blob a"></span><span class="blob b"></span>
+      <div class="inner">
+        <div class="section-title">
+          <h2 data-i18n="contact.title">お問い合わせ</h2>
+          <p data-i18n="contact.subtitle">企業情報・採用・加盟校に関するご相談は、以下までご連絡ください。</p>
+        </div>
+        <div class="contact-grid">
+          <div class="card"><h3>✉ Email</h3><p data-i18n="contact.email">info@bluehorizon-edu.jp</p></div>
+          <div class="card"><h3>☎ Phone</h3><p data-i18n="contact.phone">03-1234-5678</p></div>
+          <div class="card"><h3>📍 Address</h3><p data-i18n="contact.address">東京都千代田区丸の内 1-2-3</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="footer-inner"><p data-i18n="footer.text">© 2025 Blue Horizon Education. All rights reserved.</p><p data-i18n="footer.tagline">企業紹介を中心とした公式サイト</p></div></footer>
+
+  <script>
+    const FALLBACK_IMG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="900" height="675" viewBox="0 0 900 675">
+        <defs>
+          <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stop-color="#dbeafe"/>
+            <stop offset="0.55" stop-color="#f8fafc"/>
+            <stop offset="1" stop-color="#dbeafe"/>
+          </linearGradient>
+        </defs>
+        <rect width="900" height="675" fill="url(#g)"/>
+        <rect x="160" y="160" width="580" height="320" rx="26" fill="#ffffff" opacity="0.76"/>
+        <path d="M250 480V250h400v230" fill="none" stroke="#009944" stroke-width="18" stroke-linecap="round"/>
+        <path d="M300 330h60M420 330h60M540 330h60M300 400h60M420 400h60M540 400h60" stroke="#2563eb" stroke-width="14" stroke-linecap="round"/>
+        <text x="450" y="555" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" fill="#64748b">Classroom Image</text>
+      </svg>
+    `);
+
+    const JA = {
+      nav:{business:"教育事業",schools:"教室紹介",company:"企業情報",careers:"採用情報",contact:"お問い合わせ"},
+      hero:{eyebrow:"Corporate Website",title:"地域に根ざした教育事業を、誠実に育てる。",subtitle:"Blue Horizon Education は、個別指導塾の運営支援と加盟校ネットワークを通じて、地域ごとに信頼される学習環境づくりを目指す教育企業です。本サイトでは、企業情報・事業内容・教室情報・採用情報をご案内しています。",ctaPrimary:"企業情報を見る",ctaSchools:"教室を見る"},
+      heroCard:{companyTitle:"企業紹介を中心とした公式サイト",companyText:"募集や各教室の詳細情報は加盟校サイトへ。本サイトでは会社全体の情報を簡潔にご案内します。",schoolTitle:"運営教室を一覧で紹介",schoolText:"各教室の写真・電話番号・住所・公式詳細ページへのリンクを掲載しています。"},
+      business:{title:"教育事業",subtitle:"地域に必要とされる教育サービスを、持続的に提供することを目指しています。",items:[{title:"個別指導塾の教室運営",text:"加盟校と連携しながら、各地域のニーズに合わせた個別指導教室の運営を支援しています。"},{title:"学習環境づくり",text:"生徒・保護者・講師の三者が安心して関われる、落ち着いた学習環境の整備を重視しています。"},{title:"ブランド運営と現場支援",text:"共通ブランドの価値を大切にしながら、各教室が地域に根ざして運営できるよう現場視点の支援を行っています。"}]},
+      schools:{title:"教室紹介",subtitle:"運営・加盟教室の情報を一覧でご覧いただけます。詳細情報は各教室の公式ページへ遷移します。",detail:"詳細ページを見る",status:"運営教室"},
+      company:{title:"企業情報",subtitle:"会社概要と、私たちが大切にしている考え方をご紹介します。",overviewTitle:"会社概要",overview:[["会社名","Blue Horizon Education 株式会社"],["設立","2024年4月"],["所在地","東京都千代田区丸の内 1-2-3"],["事業内容","個別指導塾の運営支援、加盟校ネットワーク管理、教育関連事業"],["代表者","山田 太郎"]],messageTitle:"企業メッセージ",message:"私たちは、教育を単なるサービスではなく、地域社会の未来を支える基盤のひとつだと考えています。各地域に合わせた教室運営と、共通ブランドとしての信頼性の両立を大切にしながら、長く選ばれる教育企業を目指しています。",valuesTitle:"私たちが大切にすること",values:["地域に根ざした誠実な教室運営","保護者・講師・生徒との信頼関係","ブランドとしての品質と継続性"]},
+      careers:{title:"採用情報",subtitle:"教育に関わる仕事に興味のある方へ。現在、教室運営や講師職を中心に採用を行っています。",positions:[{title:"個別指導講師",desc:"小学生・中学生・高校生を対象とした個別指導。1対1または1対2形式での授業を担当します。"},{title:"教室運営スタッフ",desc:"教室運営補助、保護者対応、スケジュール調整など、教室全体を支える業務を担当します。"},{title:"教育事業サポート",desc:"加盟校との連携、運営サポート、資料作成など、本部機能を支えるポジションです。"}],note:"詳細な募集要項については、お問い合わせください。"},
+      contact:{title:"お問い合わせ",subtitle:"企業情報・採用・加盟校に関するご相談は、以下までご連絡ください。",email:"info@bluehorizon-edu.jp",phone:"03-1234-5678",address:"東京都千代田区丸の内 1-2-3"},
+      footer:{text:"© 2025 Blue Horizon Education. All rights reserved.",tagline:"企業紹介を中心とした公式サイト"}
+    };
+
+    const EN = {
+      nav:{business:"Business",schools:"Schools",company:"Company",careers:"Careers",contact:"Contact"},
+      hero:{eyebrow:"Corporate Website",title:"Building trusted education businesses rooted in local communities.",subtitle:"Blue Horizon Education is an education company focused on tutoring operations support and franchise school network management. This site presents our company profile, business scope, affiliated schools, and career information.",ctaPrimary:"View Company Info",ctaSchools:"View Schools"},
+      heroCard:{companyTitle:"A corporate site focused on company profile",companyText:"Detailed recruiting and classroom-specific updates belong to affiliated school sites. This website focuses on the company itself.",schoolTitle:"School locations in one place",schoolText:"Each school card includes a photo, name, phone number, address, and official detail page link."},
+      business:{title:"Education Business",subtitle:"We aim to provide sustainable and trusted educational services in each community we serve.",items:[{title:"Tutoring School Operations",text:"We support the operation of affiliated tutoring schools while adapting to local educational needs."},{title:"Learning Environment Design",text:"We prioritize calm, reliable, and supportive learning environments for students, families, and educators."},{title:"Brand Operations & Field Support",text:"We preserve shared brand value while helping each school operate effectively within its community."}]},
+      schools:{title:"School Information",subtitle:"View our affiliated and operated schools below. Detail buttons link to each official school page.",detail:"View Detail Page",status:"Operated School"},
+      company:{title:"Company",subtitle:"Learn about our company profile and the principles that guide us.",overviewTitle:"Company Overview",overview:[["Company Name","Blue Horizon Education Co., Ltd."],["Founded","April 2024"],["Address","1-2-3 Marunouchi, Chiyoda-ku, Tokyo"],["Business","Tutoring operations support, franchise network management, education-related business"],["Representative","Taro Yamada"]],messageTitle:"Message",message:"We believe education is not simply a service, but part of the foundation that supports the future of each community. By balancing trusted brand quality with locally adapted school operations, we aim to become an education company chosen for the long term.",valuesTitle:"What We Value",values:["Honest, community-rooted operations","Trust with families, educators, and students","Quality and continuity as a shared brand"]},
+      careers:{title:"Careers",subtitle:"For those interested in educational work, we are currently hiring for teaching and school operations roles.",positions:[{title:"Private Tutor",desc:"Provide 1:1 or 1:2 tutoring for elementary, junior high, and high school students."},{title:"School Operations Staff",desc:"Support classroom operations, family communication, and scheduling tasks."},{title:"Education Business Support",desc:"Assist with franchise communication, operations support, and internal materials."}],note:"Please contact us for detailed job descriptions."},
+      contact:{title:"Contact",subtitle:"For company, career, or franchise-related inquiries, please contact us below.",email:"info@bluehorizon-edu.jp",phone:"+81-3-1234-5678",address:"1-2-3 Marunouchi, Chiyoda-ku, Tokyo"},
+      footer:{text:"© 2025 Blue Horizon Education. All rights reserved.",tagline:"Official corporate information website"}
+    };
+
+    const schools = [
+      { nameJA:"スクールIE つくば竹園校", nameEN:"School IE Tsukuba Takezono", phone:"029-000-0000", addressJA:"茨城県つくば市竹園 1-1-1", addressEN:"1-1-1 Takezono, Tsukuba, Ibaraki", image:FALLBACK_IMG, url:"https://www.schoolie-net.jp/classrooms/detail/3051/" },
+      { nameJA:"スクールIE 白岡校", nameEN:"School IE Shiraoka", phone:"0480-90-6668", addressJA:"埼玉県白岡市小久喜 736-1", addressEN:"736-1 Koguki, Shiraoka, Saitama", image:FALLBACK_IMG, url:"https://www.schoolie-net.jp/" },
+      { nameJA:"スクールIE 蓮田校", nameEN:"School IE Hasuda", phone:"048-797-7322", addressJA:"埼玉県蓮田市末広 2-1-4", addressEN:"2-1-4 Suehiro, Hasuda, Saitama", image:FALLBACK_IMG, url:"https://www.hello-links.com" },
+      { nameJA:"スクールIE 東鷲宮校", nameEN:"School IE Higashi-Washinomiya", phone:"0480-57-0333", addressJA:"埼玉県久喜市桜田 3-2-1", addressEN:"3-2-1 Sakurada, Kuki, Saitama", image:FALLBACK_IMG, url:"https://www.school-iek.com" },
+      { nameJA:"スクールIE 白鍬校", nameEN:"School IE Shirakuwa", phone:"048-851-6666", addressJA:"埼玉県さいたま市桜区白鍬 758-1", addressEN:"758-1 Shirakuwa, Sakura-ku, Saitama", image:FALLBACK_IMG, url:"https://www.schoolie-net.jp/" },
+      { nameJA:"スクールIE 大宮北校", nameEN:"School IE Omiya Kita", phone:"048-000-1234", addressJA:"埼玉県さいたま市北区宮原町 2-10-5", addressEN:"2-10-5 Miyaharacho, Kita-ku, Saitama", image:FALLBACK_IMG, url:"https://www.schoolie-net.jp/" }
+    ];
+
+    function get(obj,path){return path.split('.').reduce((acc,key)=>acc&&acc[key],obj);}
+
+    function renderDynamic(dict, lang){
+      document.getElementById("businessCards").innerHTML = dict.business.items.map(item=>`
+        <article class="card"><h3>${item.title}</h3><p>${item.text}</p></article>
+      `).join("");
+
+      document.getElementById("schoolCards").innerHTML = schools.map(school=>{
+        const name = lang === "ja" ? school.nameJA : school.nameEN;
+        const address = lang === "ja" ? school.addressJA : school.addressEN;
+        return `
+          <article class="school-card">
+            <img class="school-photo" src="${school.image || FALLBACK_IMG}" alt="${name}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'">
+            <div class="school-body">
+              <div class="school-meta">● ${dict.schools.status || ""}</div>
+              <h3 class="school-name">${name}</h3>
+              <div class="school-info">
+                <div class="school-info-row"><span>☎</span><span>${school.phone}</span></div>
+                <div class="school-info-row"><span>📍</span><span>${address}</span></div>
+              </div>
+              <div class="school-actions">
+                <a class="btn secondary" href="${school.url}" target="_blank" rel="noopener noreferrer">${dict.schools.detail || dict.schools.cta || "Detail"} ↗</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      document.getElementById("companyOverview").innerHTML = dict.company.overview.map(row=>`
+        <div class="overview-row"><strong>${row[0]}</strong><span>${row[1]}</span></div>
+      `).join("");
+
+      document.getElementById("valueList").innerHTML = dict.company.values.map(value=>`
+        <div class="value-item"><span class="chev">›</span><span>${value}</span></div>
+      `).join("");
+
+      document.getElementById("careerCards").innerHTML = dict.careers.positions.map(position=>`
+        <article class="card"><div class="icon">🎓</div><h3>${position.title}</h3><p>${position.desc}</p></article>
+      `).join("");
+    }
+
+    function setLanguage(lang){
+      const dict = lang === "ja" ? JA : EN;
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const value = get(dict, el.getAttribute("data-i18n"));
+        if (typeof value === "string") el.textContent = value;
+      });
+      document.getElementById("lang-ja").classList.toggle("active", lang === "ja");
+      document.getElementById("lang-en").classList.toggle("active", lang === "en");
+      renderDynamic(dict, lang);
+    }
+
+    document.getElementById("lang-ja").addEventListener("click",()=>setLanguage("ja"));
+    document.getElementById("lang-en").addEventListener("click",()=>setLanguage("en"));
+
+    const mobileNav = document.getElementById("mobileNav");
+    const menuBtn = document.getElementById("menuBtn");
+    menuBtn.addEventListener("click",()=>{
+      mobileNav.classList.toggle("open");
+      menuBtn.textContent = mobileNav.classList.contains("open") ? "×" : "☰";
+    });
+    mobileNav.querySelectorAll("a").forEach(link=>{
+      link.addEventListener("click",()=>{
+        mobileNav.classList.remove("open");
+        menuBtn.textContent = "☰";
+      });
+    });
+
+    function runChecks() {
+      const checks = [
+        Boolean(JA.schools.detail && JA.schools.status),
+        Boolean(EN.schools.detail && EN.schools.status),
+        Array.isArray(schools) && schools.length >= 3,
+        schools.every(s => s.nameJA && s.nameEN && s.phone && s.addressJA && s.url),
+      ];
+      checks.forEach((ok, i) => {
+        if (!ok) console.error(`[CHECK FAIL] ${i + 1}`);
+      });
+    }
+
+    setLanguage("ja");
+    runChecks();
+  </script>
+</body>
+</html>
